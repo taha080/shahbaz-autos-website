@@ -8,306 +8,585 @@
 <link rel="icon" type="image/png" href="logo.png">
 <style>
   :root{
-    --black:#0a0a0a; --black2:#141414; --black3:#1d1d1d;
+    --black:#0a0a0a; --black2:#111111; --black3:#1a1a1a; --card:#161616;
     --gold:#d4af37; --gold-light:#f3d67b; --gold-dark:#a8842a;
-    --text:#f5f1e6; --muted:#b8b2a3; --line:#2e2a1e;
-    --green:#25d366;
+    --text:#f5f1e6; --muted:#b8b2a3; --line:#2e2a1e; --line2:#3a3524;
+    --green:#25d366; --green-dark:#1da851;
+    --radius:14px;
+    --shadow:0 10px 30px rgba(0,0,0,.45);
   }
   *{margin:0;padding:0;box-sizing:border-box}
   html{scroll-behavior:smooth}
-  body{font-family:'Segoe UI',system-ui,-apple-system,Arial,sans-serif;background:var(--black);color:var(--text);line-height:1.6}
+  body{font-family:'Segoe UI',system-ui,-apple-system,Roboto,Arial,sans-serif;background:var(--black);color:var(--text);line-height:1.65;font-size:16px}
   a{color:inherit;text-decoration:none}
   img{max-width:100%;display:block}
-  .wrap{max-width:1100px;margin:0 auto;padding:0 18px}
+  button{font-family:inherit;cursor:pointer}
+  .wrap{max-width:1200px;margin:0 auto;padding:0 20px}
+  section{padding:64px 0}
+  .section-head{text-align:center;max-width:720px;margin:0 auto 40px}
+  .section-head .kicker{display:inline-block;font-size:.78rem;letter-spacing:3px;text-transform:uppercase;color:var(--gold);border:1px solid var(--line2);padding:5px 14px;border-radius:999px;margin-bottom:14px}
+  .section-head h2{font-size:2rem;line-height:1.2;color:#fff;font-weight:800}
+  .section-head h2 span{color:var(--gold-light)}
+  .section-head p{color:var(--muted);margin-top:10px}
+
+  /* ---------- Top utility bar ---------- */
+  .topbar{background:#000;border-bottom:1px solid var(--line);font-size:.82rem;color:var(--muted)}
+  .topbar-in{display:flex;flex-wrap:wrap;gap:8px 26px;align-items:center;justify-content:space-between;padding:7px 0}
+  .topbar a{color:var(--gold-light);font-weight:600}
+  .topbar .tb-group{display:flex;flex-wrap:wrap;gap:6px 22px;align-items:center}
+  .topbar .dot{color:var(--gold)}
 
   /* ---------- Header ---------- */
-  header{position:sticky;top:0;z-index:50;background:rgba(10,10,10,.95);border-bottom:1px solid var(--line);backdrop-filter:blur(6px)}
-  .header-in{display:flex;align-items:center;gap:12px;padding:10px 0}
-  .header-logo{width:52px;height:52px;border-radius:50%;object-fit:cover;border:2px solid var(--gold)}
-  .brand h1{font-size:1.15rem;letter-spacing:1px;color:var(--gold-light);line-height:1.2}
-  .brand p{font-size:.72rem;color:var(--muted);letter-spacing:.5px}
-  .header-actions{margin-left:auto;display:flex;gap:8px}
-  .btn{display:inline-flex;align-items:center;gap:7px;padding:10px 16px;border-radius:8px;font-weight:600;font-size:.9rem;border:1px solid var(--gold);color:var(--gold-light);background:transparent;transition:.2s;cursor:pointer}
-  .btn:hover{background:var(--gold);color:#000}
-  .btn-gold{background:linear-gradient(135deg,var(--gold-light),var(--gold),var(--gold-dark));color:#000;border:none}
-  .btn-gold:hover{filter:brightness(1.1)}
-  .btn-wa{background:var(--green);color:#06281a;border:none}
-  .btn-wa:hover{filter:brightness(1.08);color:#06281a}
-  @media(max-width:560px){ .brand p{display:none} .header-actions .btn span.lbl{display:none} .header-actions .btn{padding:10px 12px} }
+  header{position:sticky;top:0;z-index:60;background:rgba(10,10,10,.97);border-bottom:2px solid var(--gold-dark);backdrop-filter:blur(8px)}
+  .header-main{display:flex;align-items:center;gap:18px;padding:12px 0}
+  .header-logo{width:58px;height:58px;border-radius:50%;object-fit:cover;border:2px solid var(--gold);flex:none}
+  .brand{min-width:0}
+  .brand .bname{font-size:1.3rem;font-weight:800;letter-spacing:1px;color:#fff;line-height:1.15;white-space:nowrap}
+  .brand .bname span{color:var(--gold-light)}
+  .brand .btag{font-size:.72rem;letter-spacing:2.5px;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+  .header-search{flex:1;display:flex;min-width:180px}
+  .header-search input{flex:1;background:var(--black3);border:1px solid var(--line2);border-right:none;border-radius:10px 0 0 10px;padding:12px 16px;color:var(--text);font-size:.95rem;outline:none}
+  .header-search input:focus{border-color:var(--gold)}
+  .header-search button{background:linear-gradient(180deg,var(--gold-light),var(--gold));border:none;border-radius:0 10px 10px 0;padding:0 20px;font-weight:700;color:#1a1503;font-size:.95rem}
+  .header-actions{display:flex;gap:10px;flex:none}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:10px;font-weight:700;font-size:.92rem;border:1px solid transparent;transition:transform .15s,box-shadow .15s}
+  .btn:hover{transform:translateY(-1px)}
+  .btn-gold{background:linear-gradient(180deg,var(--gold-light),var(--gold));color:#1a1503;box-shadow:0 6px 18px rgba(212,175,55,.25)}
+  .btn-wa{background:var(--green);color:#06280f}
+  .btn-outline{border-color:var(--gold-dark);color:var(--gold-light);background:transparent}
+  nav.mainnav{border-top:1px solid var(--line)}
+  .mainnav-in{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+  .mainnav-in::-webkit-scrollbar{display:none}
+  .mainnav a{padding:11px 16px;font-size:.9rem;font-weight:600;color:var(--text);white-space:nowrap;border-bottom:3px solid transparent}
+  .mainnav a:hover{color:var(--gold-light);border-bottom-color:var(--gold)}
 
   /* ---------- Hero ---------- */
-  .hero{background:radial-gradient(ellipse at top,#241c08 0%,var(--black) 60%);padding:34px 0 40px;text-align:center;border-bottom:1px solid var(--line)}
-  .hero .banner{border-radius:14px;border:1px solid var(--line);margin:0 auto 22px;max-width:860px;box-shadow:0 10px 40px rgba(212,175,55,.15)}
-  .hero h2{font-size:clamp(1.6rem,5vw,2.6rem);color:var(--gold-light);letter-spacing:1px;margin-bottom:6px}
-  .hero .urdu{font-size:1.25rem;color:var(--gold);margin-bottom:10px}
-  .hero p.tag{color:var(--muted);max-width:640px;margin:0 auto 20px;font-size:1rem}
-  .hero-btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
-  .badges{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:20px}
-  .badge{border:1px solid var(--gold-dark);color:var(--gold-light);border-radius:999px;padding:5px 14px;font-size:.8rem;background:rgba(212,175,55,.07)}
+  .hero{position:relative;padding:0;background:#000}
+  .hero-banner{width:100%;max-height:460px;object-fit:cover;opacity:.92}
+  .hero-body{padding:44px 0 8px;text-align:center}
+  .hero-body h1{font-size:2.5rem;line-height:1.15;font-weight:800;color:#fff}
+  .hero-body h1 span{color:var(--gold-light)}
+  .hero-body .urdu{font-size:1.35rem;color:var(--gold);margin-top:6px}
+  .hero-body p.sub{color:var(--muted);max-width:680px;margin:14px auto 0;font-size:1.05rem}
+  .hero-ctas{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:26px}
+  .trust-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:40px 0 8px}
+  .trust-item{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:var(--radius);padding:18px 14px;text-align:center}
+  .trust-item .t-ico{font-size:1.5rem}
+  .trust-item .t-title{font-weight:800;color:#fff;margin-top:6px;font-size:.98rem}
+  .trust-item .t-sub{color:var(--muted);font-size:.82rem;margin-top:2px}
 
-  /* ---------- Sections ---------- */
-  section{padding:44px 0}
-  section.alt{background:var(--black2)}
-  .sec-title{text-align:center;margin-bottom:8px;font-size:clamp(1.35rem,4vw,1.9rem);color:var(--gold-light);letter-spacing:1px}
-  .sec-sub{text-align:center;color:var(--muted);max-width:620px;margin:0 auto 26px;font-size:.95rem}
-  .divider{width:70px;height:3px;background:linear-gradient(90deg,var(--gold-dark),var(--gold-light),var(--gold-dark));margin:10px auto 24px;border-radius:2px}
-
-  /* ---------- About ---------- */
-  .about-grid{display:grid;grid-template-columns:1fr;gap:14px}
-  @media(min-width:760px){.about-grid{grid-template-columns:repeat(3,1fr)}}
-  .about-card{background:var(--black3);border:1px solid var(--line);border-radius:12px;padding:22px;text-align:center}
-  .about-card .big{font-size:1.7rem;color:var(--gold);font-weight:700;margin-bottom:6px}
-  .about-card p{color:var(--muted);font-size:.92rem}
+  /* ---------- Parts finder ---------- */
+  .finder{background:linear-gradient(180deg,var(--black2),var(--black));border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .finder-card{background:var(--card);border:1px solid var(--line2);border-radius:18px;padding:28px;box-shadow:var(--shadow)}
+  .finder-card h3{font-size:1.35rem;color:#fff;display:flex;align-items:center;gap:10px}
+  .finder-card h3 .f-ico{color:var(--gold)}
+  .finder-card p{color:var(--muted);margin:6px 0 20px;font-size:.95rem}
+  .finder-grid{display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:14px;align-items:end}
+  .field label{display:block;font-size:.78rem;letter-spacing:1.5px;text-transform:uppercase;color:var(--gold-light);font-weight:700;margin-bottom:7px}
+  .field select,.field input,.field textarea{width:100%;background:var(--black3);border:1px solid var(--line2);border-radius:10px;padding:12px 14px;color:var(--text);font-size:.95rem;outline:none}
+  .field select:focus,.field input:focus,.field textarea:focus{border-color:var(--gold)}
+  .finder-note{margin-top:14px;font-size:.85rem;color:var(--muted)}
+  .finder-note a{color:var(--green);font-weight:700}
 
   /* ---------- Categories ---------- */
-  .cat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px}
-  .cat-card{background:linear-gradient(160deg,var(--black3),#101010);border:1px solid var(--line);border-radius:12px;padding:24px 14px;text-align:center;transition:.2s}
+  .cat-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
+  .cat-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:26px 16px;text-align:center;transition:border-color .15s,transform .15s}
   .cat-card:hover{border-color:var(--gold);transform:translateY(-3px)}
-  .cat-card .icon{font-size:2rem;margin-bottom:8px}
-  .cat-card h3{color:var(--gold-light);font-size:1rem;margin-bottom:4px}
-  .cat-card p{color:var(--muted);font-size:.82rem}
+  .cat-card .c-ico{font-size:2.1rem}
+  .cat-card h3{font-size:1rem;color:#fff;margin-top:10px;line-height:1.35}
+  .cat-card p{font-size:.82rem;color:var(--muted);margin-top:5px}
+  .cat-card .c-link{display:inline-block;margin-top:12px;font-size:.85rem;font-weight:700;color:var(--gold-light)}
 
-  /* ---------- Products (placeholders) ---------- */
-  .prod-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
-  .prod-card{background:var(--black3);border:1px dashed var(--gold-dark);border-radius:12px;overflow:hidden}
-  .prod-img{aspect-ratio:4/3;background:#232323;display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--muted);font-size:.85rem;gap:6px}
-  .prod-img .ph{font-size:2.2rem;opacity:.6}
-  .prod-body{padding:16px}
-  .prod-body h3{color:var(--gold-light);font-size:1rem;margin-bottom:4px}
-  .prod-body p{color:var(--muted);font-size:.85rem;margin-bottom:10px}
-  .prod-price{color:var(--gold);font-weight:700;font-size:.95rem;margin-bottom:12px}
-  .prod-body .btn{width:100%;justify-content:center;font-size:.85rem;padding:9px 10px}
-  .note{text-align:center;color:var(--muted);font-size:.88rem;margin-top:18px}
+  /* ---------- Products ---------- */
+  .products{background:var(--black2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .toolbar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:24px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{background:var(--black3);border:1px solid var(--line2);color:var(--text);padding:8px 16px;border-radius:999px;font-size:.87rem;font-weight:600}
+  .chip.active{background:linear-gradient(180deg,var(--gold-light),var(--gold));color:#1a1503;border-color:var(--gold)}
+  .sortbox{display:flex;align-items:center;gap:8px;font-size:.87rem;color:var(--muted)}
+  .sortbox select{background:var(--black3);border:1px solid var(--line2);color:var(--text);border-radius:8px;padding:8px 10px}
+  .prod-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+  .prod-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;transition:border-color .15s,transform .15s}
+  .prod-card:hover{border-color:var(--gold-dark);transform:translateY(-3px)}
+  .prod-photo{position:relative;background:radial-gradient(circle at 50% 40%,#26220f,#141414 70%);aspect-ratio:4/3;display:flex;align-items:center;justify-content:center;color:var(--gold-dark);font-size:3rem}
+  .badge{position:absolute;top:10px;left:10px;font-size:.68rem;font-weight:800;letter-spacing:1px;text-transform:uppercase;padding:4px 10px;border-radius:999px;background:var(--gold);color:#1a1503}
+  .badge.soon{background:#333;color:var(--gold-light);border:1px solid var(--gold-dark)}
+  .prod-body{padding:16px;display:flex;flex-direction:column;gap:7px;flex:1}
+  .prod-fit{font-size:.75rem;font-weight:700;letter-spacing:.5px;color:var(--green);text-transform:uppercase}
+  .prod-name{font-size:1rem;font-weight:700;color:#fff;line-height:1.4}
+  .prod-meta{font-size:.82rem;color:var(--muted)}
+  .prod-row{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:8px;border-top:1px dashed var(--line2)}
+  .prod-price{font-weight:800;color:var(--gold-light);font-size:.95rem}
+  .stock{font-size:.75rem;font-weight:700;color:var(--muted)}
+  .stock.in{color:var(--green)}
+  .prod-order{margin-top:10px;background:var(--green);color:#06280f;border:none;border-radius:9px;padding:10px;font-weight:800;font-size:.9rem;width:100%}
+  .prod-order:hover{background:var(--green-dark)}
+  .empty-msg{display:none;text-align:center;color:var(--muted);padding:40px 0;font-size:1rem}
+  .prod-note{margin-top:22px;text-align:center;color:var(--muted);font-size:.9rem}
+  .prod-note a{color:var(--green);font-weight:700}
+
+  /* ---------- Why choose us ---------- */
+  .why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .why-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:28px 24px}
+  .why-card .w-ico{font-size:1.9rem}
+  .why-card h3{color:#fff;font-size:1.1rem;margin:10px 0 8px}
+  .why-card p{color:var(--muted);font-size:.93rem}
 
   /* ---------- Order ---------- */
-  .order-grid{display:grid;grid-template-columns:1fr;gap:22px}
-  @media(min-width:860px){.order-grid{grid-template-columns:1fr 1.2fr}}
-  .steps{display:flex;flex-direction:column;gap:12px}
-  .step{display:flex;gap:12px;background:var(--black3);border:1px solid var(--line);border-radius:12px;padding:16px}
-  .step .num{flex:none;width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--gold-light),var(--gold-dark));color:#000;font-weight:700;display:flex;align-items:center;justify-content:center}
-  .step h4{color:var(--gold-light);font-size:.98rem;margin-bottom:2px}
-  .step p{color:var(--muted);font-size:.88rem}
-  form.order-form{background:var(--black3);border:1px solid var(--line);border-radius:12px;padding:22px}
-  form.order-form label{display:block;font-size:.85rem;color:var(--gold-light);margin:12px 0 5px}
-  form.order-form input,form.order-form select,form.order-form textarea{width:100%;padding:11px 12px;border-radius:8px;border:1px solid var(--line);background:#101010;color:var(--text);font-size:.95rem;font-family:inherit}
-  form.order-form input:focus,form.order-form select:focus,form.order-form textarea:focus{outline:none;border-color:var(--gold)}
-  form.order-form button{width:100%;margin-top:18px;padding:13px;font-size:1rem;justify-content:center}
-  .form-note{font-size:.8rem;color:var(--muted);margin-top:10px;text-align:center}
+  .order{background:var(--black2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-bottom:36px}
+  .step{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:26px 22px;text-align:center;position:relative}
+  .step .num{position:absolute;top:-16px;left:50%;transform:translateX(-50%);background:linear-gradient(180deg,var(--gold-light),var(--gold));color:#1a1503;font-weight:800;width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+  .step h3{color:#fff;margin:12px 0 8px;font-size:1.05rem}
+  .step p{color:var(--muted);font-size:.92rem}
+  .order-form{background:var(--card);border:1px solid var(--line2);border-radius:18px;padding:30px;box-shadow:var(--shadow)}
+  .order-form h3{color:#fff;font-size:1.3rem;margin-bottom:4px}
+  .order-form .of-sub{color:var(--muted);font-size:.92rem;margin-bottom:20px}
+  .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .form-grid .full{grid-column:1/-1}
+  .order-form .btn{margin-top:20px;width:100%;justify-content:center;padding:14px;font-size:1rem}
 
-  /* ---------- Delivery & Payment ---------- */
-  .dp-grid{display:grid;grid-template-columns:1fr;gap:16px}
-  @media(min-width:760px){.dp-grid{grid-template-columns:1fr 1fr}}
-  .dp-card{background:var(--black3);border:1px solid var(--line);border-radius:12px;padding:24px}
-  .dp-card h3{color:var(--gold-light);margin-bottom:12px;font-size:1.1rem}
-  .dp-card ul{list-style:none}
-  .dp-card li{padding:7px 0 7px 24px;position:relative;color:var(--muted);font-size:.93rem;border-bottom:1px solid #242424}
-  .dp-card li:last-child{border-bottom:none}
-  .dp-card li::before{content:"◆";color:var(--gold);position:absolute;left:2px;font-size:.7rem;top:11px}
-  .dp-card li b{color:var(--text)}
+  /* ---------- Delivery & payment ---------- */
+  .dp-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .dp-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:28px 26px}
+  .dp-card h3{color:#fff;font-size:1.2rem;margin-bottom:16px;display:flex;gap:10px;align-items:center}
+  .dp-card h3 .d-ico{color:var(--gold)}
+  table{width:100%;border-collapse:collapse;font-size:.93rem}
+  th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line)}
+  th{color:var(--gold-light);font-size:.78rem;letter-spacing:1px;text-transform:uppercase}
+  td{color:var(--text)}
+  td.mut{color:var(--muted)}
+  .pay-list{list-style:none}
+  .pay-list li{padding:11px 0;border-bottom:1px solid var(--line);display:flex;gap:10px;align-items:flex-start;font-size:.95rem}
+  .pay-list li:last-child{border-bottom:none}
+  .pay-list .tick{color:var(--green);font-weight:800}
+  .pay-highlight{background:#1d1a0c;border:1px solid var(--gold-dark);border-radius:10px;padding:14px 16px;margin-bottom:16px;font-size:.95rem}
+  .pay-highlight strong{color:var(--gold-light)}
 
   /* ---------- Contact ---------- */
-  .contact-grid{display:grid;grid-template-columns:1fr;gap:16px}
-  @media(min-width:860px){.contact-grid{grid-template-columns:1.1fr 1fr}}
-  .contact-card{background:var(--black3);border:1px solid var(--line);border-radius:12px;padding:24px}
-  .contact-row{display:flex;gap:12px;padding:11px 0;border-bottom:1px solid #242424;align-items:flex-start}
-  .contact-row:last-child{border-bottom:none}
-  .contact-row .ic{font-size:1.15rem;flex:none;width:26px;text-align:center}
-  .contact-row b{color:var(--gold-light);display:block;font-size:.9rem}
-  .contact-row span,.contact-row a{color:var(--muted);font-size:.93rem}
-  .contact-row a:hover{color:var(--gold-light)}
-  .shop-photo{border:1px dashed var(--gold-dark);border-radius:12px;min-height:260px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--muted);gap:8px;background:#181818;text-align:center;padding:20px}
-  .shop-photo .ph{font-size:2.4rem;opacity:.6}
+  .contact{background:var(--black2);border-top:1px solid var(--line)}
+  .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .contact-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:28px 26px}
+  .contact-card h3{color:#fff;font-size:1.2rem;margin-bottom:18px}
+  .c-row{display:flex;gap:14px;padding:12px 0;border-bottom:1px solid var(--line);align-items:flex-start}
+  .c-row:last-child{border-bottom:none}
+  .c-ico{font-size:1.2rem;color:var(--gold);flex:none;width:26px;text-align:center}
+  .c-row .c-label{font-size:.75rem;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);font-weight:700}
+  .c-row .c-val{color:#fff;font-weight:600}
+  .c-row a{color:var(--gold-light)}
+  .map-spot{background:var(--black3);border:1px dashed var(--line2);border-radius:var(--radius);min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:30px;text-align:center;color:var(--muted)}
+  .map-spot .m-ico{font-size:2.4rem;color:var(--gold-dark)}
+  .map-spot a{color:var(--gold-light);font-weight:700}
 
   /* ---------- Footer ---------- */
-  footer{background:#060606;border-top:1px solid var(--line);padding:30px 0 90px;text-align:center}
-  footer img{width:64px;height:64px;border-radius:50%;object-fit:cover;margin:0 auto 12px;border:2px solid var(--gold-dark)}
-  footer .fname{color:var(--gold-light);letter-spacing:1px;font-size:1.05rem}
-  footer p{color:var(--muted);font-size:.85rem;margin-top:5px}
+  footer{background:#000;border-top:2px solid var(--gold-dark);padding:52px 0 0}
+  .footer-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1.3fr;gap:30px;padding-bottom:36px}
+  .footer-brand img{width:64px;height:64px;border-radius:50%;object-fit:cover;border:2px solid var(--gold);margin-bottom:14px}
+  .footer-brand .fb-name{font-size:1.2rem;font-weight:800;color:#fff}
+  .footer-brand .fb-name span{color:var(--gold-light)}
+  .footer-brand p{color:var(--muted);font-size:.9rem;margin-top:8px;max-width:300px}
+  footer h4{color:var(--gold-light);font-size:.85rem;letter-spacing:2px;text-transform:uppercase;margin-bottom:16px}
+  footer ul{list-style:none}
+  footer ul li{margin-bottom:10px;font-size:.92rem;color:var(--muted)}
+  footer ul li a:hover{color:var(--gold-light)}
+  .footer-bottom{border-top:1px solid var(--line);padding:18px 0;display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;font-size:.83rem;color:var(--muted)}
 
   /* ---------- Floating WhatsApp ---------- */
-  .wa-float{position:fixed;right:16px;bottom:16px;z-index:60;width:56px;height:56px;border-radius:50%;background:var(--green);display:flex;align-items:center;justify-content:center;box-shadow:0 6px 20px rgba(0,0,0,.5)}
-  .wa-float svg{width:30px;height:30px;fill:#fff}
+  .float-wa{position:fixed;right:18px;bottom:18px;z-index:70;background:var(--green);color:#06280f;width:58px;height:58px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.7rem;box-shadow:0 10px 26px rgba(0,0,0,.5)}
+
+  /* ---------- Responsive ---------- */
+  @media(max-width:1020px){
+    .cat-grid{grid-template-columns:repeat(3,1fr)}
+    .prod-grid{grid-template-columns:repeat(3,1fr)}
+    .finder-grid{grid-template-columns:1fr 1fr}
+    .footer-grid{grid-template-columns:1fr 1fr}
+  }
+  @media(max-width:760px){
+    section{padding:46px 0}
+    .header-main{flex-wrap:wrap}
+    .header-search{order:3;flex-basis:100%}
+    .trust-strip{grid-template-columns:repeat(2,1fr)}
+    .cat-grid{grid-template-columns:repeat(2,1fr)}
+    .prod-grid{grid-template-columns:repeat(2,1fr)}
+    .why-grid,.steps,.dp-grid,.contact-grid{grid-template-columns:1fr}
+    .finder-grid,.form-grid{grid-template-columns:1fr}
+    .hero-body h1{font-size:1.85rem}
+    .section-head h2{font-size:1.6rem}
+    .footer-grid{grid-template-columns:1fr}
+    .topbar-in{justify-content:center;text-align:center}
+  }
+  @media(max-width:460px){
+    .prod-grid{grid-template-columns:1fr}
+    .cat-grid{grid-template-columns:1fr 1fr}
+    .brand .bname{font-size:1.1rem}
+  }
 </style>
 </head>
 <body>
 
-<!-- ================= HEADER ================= -->
-<header>
-  <div class="wrap header-in">
-    <img class="header-logo" src="logo.png" alt="Shahbaz Auto's logo">
-    <div class="brand">
-      <h1>SHAHBAZ AUTO'S</h1>
-      <p>CLUTCH PARTS — TRUCK | TRAILER | BUS</p>
+<!-- ================= TOP BAR ================= -->
+<div class="topbar">
+  <div class="wrap topbar-in">
+    <div class="tb-group">
+      <span>📍 Misri Shah, Lahore</span>
+      <span><span class="dot">●</span> Open 9 AM – 9 PM</span>
+      <span><span class="dot">●</span> Delivery All Over Pakistan</span>
     </div>
-    <div class="header-actions">
-      <a class="btn" href="tel:+923079792091">📞<span class="lbl">0307-9792091</span></a>
-      <a class="btn btn-wa" href="https://wa.me/923079792091?text=Assalam-o-Alaikum%2C%20mujhe%20clutch%20part%20chahiye" target="_blank" rel="noopener">💬<span class="lbl">WhatsApp</span></a>
-    </div>
-  </div>
-</header>
-
-<!-- ================= HERO ================= -->
-<div class="hero">
-  <div class="wrap">
-    <img class="banner" src="banner.png" alt="Shahbaz Auto's — Clutch Plate and Complete Clutch Parts">
-    <h2>SHAHBAZ AUTO'S</h2>
-    <div class="urdu">شہباز آٹوز</div>
-    <p class="tag">Clutch Plate &amp; Complete Clutch Parts for <b>Truck, Trailer &amp; Bus</b> — 100% pure material, full special quality. Order on WhatsApp, delivery all over Pakistan.</p>
-    <div class="hero-btns">
-      <a class="btn btn-wa" href="https://wa.me/923079792091?text=Assalam-o-Alaikum%2C%20mujhe%20clutch%20part%20chahiye" target="_blank" rel="noopener">💬 Order on WhatsApp</a>
-      <a class="btn btn-gold" href="#order">📋 Order Form</a>
-      <a class="btn" href="tel:+923214048557">📞 0321-4048557</a>
-    </div>
-    <div class="badges">
-      <span class="badge">Since 1996</span>
-      <span class="badge">100% Pure Material</span>
-      <span class="badge">Special + Normal Quality</span>
-      <span class="badge">Delivery All Over Pakistan</span>
+    <div class="tb-group">
+      <span>📞 <a href="tel:+923079792091">0307-9792091</a></span>
+      <span>📞 <a href="tel:+923214048557">0321-4048557</a></span>
     </div>
   </div>
 </div>
 
-<!-- ================= ABOUT ================= -->
-<section id="about">
+<!-- ================= HEADER ================= -->
+<header>
   <div class="wrap">
-    <h2 class="sec-title">About Shahbaz Auto's</h2>
-    <div class="divider"></div>
-    <p class="sec-sub">A registered auto parts business in Misri Shah, Lahore — serving truck, trailer and bus owners and workshops across Pakistan since 1996.</p>
-    <div class="about-grid">
-      <div class="about-card">
-        <div class="big">Since 1996</div>
-        <p>Nearly three decades of experience in clutch parts — trusted by transporters and mechanics alike.</p>
+    <div class="header-main">
+      <img class="header-logo" src="logo.png" alt="Shahbaz Auto's logo">
+      <div class="brand">
+        <div class="bname">SHAHBAZ <span>AUTO'S</span></div>
+        <div class="btag">Clutch Parts · Truck | Trailer | Bus</div>
       </div>
-      <div class="about-card">
-        <div class="big">100% Pure Material</div>
-        <p>Full special quality clutch parts made from pure material for long life and reliable performance.</p>
+      <form class="header-search" id="searchForm">
+        <input type="search" id="searchInput" placeholder="Search clutch parts, vehicle, category…" aria-label="Search parts">
+        <button type="submit">Search</button>
+      </form>
+      <div class="header-actions">
+        <a class="btn btn-outline" href="tel:+923079792091">📞 Call</a>
+        <a class="btn btn-wa" href="https://wa.me/923079792091?text=Assalam-o-Alaikum%2C%20mujhe%20clutch%20part%20ki%20maloomat%20chahiye." target="_blank" rel="noopener">💬 WhatsApp</a>
       </div>
-      <div class="about-card">
-        <div class="big">Two Quality Options</div>
-        <p>Special quality for maximum durability — normal quality also available at a lower price.</p>
+    </div>
+  </div>
+  <nav class="mainnav">
+    <div class="wrap mainnav-in">
+      <a href="#home">Home</a>
+      <a href="#finder">Find Parts</a>
+      <a href="#categories">Categories</a>
+      <a href="#products">Products</a>
+      <a href="#why">Why Choose Us</a>
+      <a href="#order">How to Order</a>
+      <a href="#delivery">Delivery &amp; Payment</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </nav>
+</header>
+
+<!-- ================= HERO ================= -->
+<div class="hero" id="home">
+  <img class="hero-banner" src="banner.png" alt="Shahbaz Auto's — Clutch Parts for Truck, Trailer and Bus">
+  <div class="wrap hero-body">
+    <h1>Clutch Parts for <span>Truck, Trailer &amp; Bus</span></h1>
+    <div class="urdu">شہباز آٹوز — مسری شاہ، لاہور</div>
+    <p class="sub">Clutch Plate and Complete Clutch Parts made with 100% pure material. Trusted since 1996 — order on WhatsApp and get delivery anywhere in Pakistan.</p>
+    <div class="hero-ctas">
+      <a class="btn btn-gold" href="#finder">🔍 Find Parts For Your Vehicle</a>
+      <a class="btn btn-wa" href="https://wa.me/923079792091?text=Assalam-o-Alaikum%2C%20mujhe%20clutch%20part%20order%20karna%20hai." target="_blank" rel="noopener">💬 Order on WhatsApp</a>
+      <a class="btn btn-outline" href="#products">Browse Products</a>
+    </div>
+    <div class="trust-strip">
+      <div class="trust-item"><div class="t-ico">🏆</div><div class="t-title">Since 1996</div><div class="t-sub">Trusted for decades</div></div>
+      <div class="trust-item"><div class="t-ico">💎</div><div class="t-title">100% Pure Material</div><div class="t-sub">Special &amp; Normal quality</div></div>
+      <div class="trust-item"><div class="t-ico">🚚</div><div class="t-title">Delivery All Pakistan</div><div class="t-sub">Cargo · Road · Railway</div></div>
+      <div class="trust-item"><div class="t-ico">🤝</div><div class="t-title">50% Advance Only</div><div class="t-sub">Rest after delivery</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= PARTS FINDER ================= -->
+<section class="finder" id="finder">
+  <div class="wrap">
+    <div class="finder-card">
+      <h3><span class="f-ico">🔧</span> Find Parts For Your Vehicle</h3>
+      <p>Select your vehicle type and the part you need — we will show matching products below, or send your requirement straight to us on WhatsApp.</p>
+      <div class="finder-grid">
+        <div class="field">
+          <label for="fVehicle">Vehicle Type</label>
+          <select id="fVehicle">
+            <option value="">All Vehicles</option>
+            <option value="truck">Truck</option>
+            <option value="trailer">Trailer</option>
+            <option value="bus">Bus</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="fCategory">Part Category</label>
+          <select id="fCategory">
+            <option value="">All Categories</option>
+            <option value="clutch-plate">Clutch Plate</option>
+            <option value="complete-clutch">Complete Clutch Parts</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="fQuality">Quality</label>
+          <select id="fQuality">
+            <option value="">All Quality</option>
+            <option value="special">Special (100% Pure)</option>
+            <option value="normal">Normal</option>
+          </select>
+        </div>
+        <button class="btn btn-gold" id="findBtn" type="button">Find Parts →</button>
       </div>
+      <div class="finder-note">Can't find your part? <a href="https://wa.me/923079792091?text=Assalam-o-Alaikum%2C%20mujhe%20apni%20gaari%20ke%20liye%20clutch%20part%20chahiye." target="_blank" rel="noopener">Ask us on WhatsApp</a> — tell us your vehicle and we will guide you.</div>
     </div>
   </div>
 </section>
 
 <!-- ================= CATEGORIES ================= -->
-<section class="alt" id="categories">
+<section id="categories">
   <div class="wrap">
-    <h2 class="sec-title">Our Categories</h2>
-    <div class="divider"></div>
-    <p class="sec-sub">We specialize in clutch parts for heavy vehicles. Tap a category to ask about availability and price on WhatsApp.</p>
+    <div class="section-head">
+      <span class="kicker">Shop By Category</span>
+      <h2>Our <span>Categories</span></h2>
+      <p>Specialists in clutch parts for heavy vehicles — choose a category to see products or order directly on WhatsApp.</p>
+    </div>
     <div class="cat-grid">
-      <a class="cat-card" href="https://wa.me/923079792091?text=Assalam-o-Alaikum%2C%20mujhe%20Clutch%20Plate%20chahiye" target="_blank" rel="noopener">
-        <div class="icon">⚙️</div><h3>Clutch Plate</h3><p>For all truck, trailer &amp; bus models</p>
+      <a class="cat-card" href="#products" data-catlink="clutch-plate">
+        <div class="c-ico">⚙️</div><h3>Clutch Plate</h3>
+        <p>High-grip clutch plates in Special and Normal quality.</p>
+        <span class="c-link">View Products →</span>
       </a>
-      <a class="cat-card" href="https://wa.me/923079792091?text=Assalam-o-Alaikum%2C%20mujhe%20Complete%20Clutch%20Parts%20chahiye" target="_blank" rel="noopener">
-        <div class="icon">🔩</div><h3>Complete Clutch Parts</h3><p>Full clutch sets &amp; components</p>
+      <a class="cat-card" href="#products" data-catlink="complete-clutch">
+        <div class="c-ico">🔩</div><h3>Complete Clutch Parts</h3>
+        <p>Full clutch assemblies and complete part sets.</p>
+        <span class="c-link">View Products →</span>
       </a>
-      <a class="cat-card" href="https://wa.me/923079792091?text=Assalam-o-Alaikum%2C%20mujhe%20Truck%20Clutch%20Parts%20chahiye" target="_blank" rel="noopener">
-        <div class="icon">🚛</div><h3>Truck Clutch Parts</h3><p>Heavy-duty truck clutch range</p>
+      <a class="cat-card" href="#products" data-catlink="truck">
+        <div class="c-ico">🚛</div><h3>Truck Clutch Parts</h3>
+        <p>Clutch parts built for heavy-duty trucks.</p>
+        <span class="c-link">View Products →</span>
       </a>
-      <a class="cat-card" href="https://wa.me/923079792091?text=Assalam-o-Alaikum%2C%20mujhe%20Trailer%20Clutch%20Parts%20chahiye" target="_blank" rel="noopener">
-        <div class="icon">🚚</div><h3>Trailer Clutch Parts</h3><p>Trailer clutch plates &amp; sets</p>
+      <a class="cat-card" href="#products" data-catlink="trailer">
+        <div class="c-ico">🚚</div><h3>Trailer Clutch Parts</h3>
+        <p>Reliable clutch parts for trailers and loaders.</p>
+        <span class="c-link">View Products →</span>
       </a>
-      <a class="cat-card" href="https://wa.me/923079792091?text=Assalam-o-Alaikum%2C%20mujhe%20Bus%20Clutch%20Parts%20chahiye" target="_blank" rel="noopener">
-        <div class="icon">🚌</div><h3>Bus Clutch Parts</h3><p>Bus clutch plates &amp; sets</p>
+      <a class="cat-card" href="#products" data-catlink="bus">
+        <div class="c-ico">🚌</div><h3>Bus Clutch Parts</h3>
+        <p>Smooth, long-lasting clutch parts for buses.</p>
+        <span class="c-link">View Products →</span>
       </a>
     </div>
   </div>
 </section>
 
-<!-- ================= PRODUCTS (PLACEHOLDERS — real products/photos/prices to be added) ================= -->
-<section id="products">
+<!-- ================= PRODUCTS ================= -->
+<section class="products" id="products">
   <div class="wrap">
-    <h2 class="sec-title">Products</h2>
-    <div class="divider"></div>
-    <p class="sec-sub">Our product range with photos and prices is being added. For any part, ask us directly on WhatsApp — we will confirm availability and price.</p>
-    <div class="prod-grid">
-
-      <!-- PRODUCT CARD TEMPLATE — copy this block to add a real product:
-           replace the placeholder image area with <img src="photo.jpg">,
-           write the real product name, detail and price. -->
-      <div class="prod-card">
-        <div class="prod-img"><span class="ph">⚙️</span><span>Photo coming soon</span></div>
-        <div class="prod-body">
-          <h3>Clutch Plate</h3>
-          <p>Special quality — product details coming soon.</p>
-          <div class="prod-price">Price: Ask on WhatsApp</div>
-          <a class="btn btn-wa" href="https://wa.me/923079792091?text=Assalam-o-Alaikum%2C%20mujhe%20Clutch%20Plate%20ki%20price%20chahiye" target="_blank" rel="noopener">💬 Ask Price</a>
-        </div>
-      </div>
-
-      <div class="prod-card">
-        <div class="prod-img"><span class="ph">🔩</span><span>Photo coming soon</span></div>
-        <div class="prod-body">
-          <h3>Complete Clutch Set</h3>
-          <p>Complete clutch parts — product details coming soon.</p>
-          <div class="prod-price">Price: Ask on WhatsApp</div>
-          <a class="btn btn-wa" href="https://wa.me/923079792091?text=Assalam-o-Alaikum%2C%20mujhe%20Complete%20Clutch%20Set%20ki%20price%20chahiye" target="_blank" rel="noopener">💬 Ask Price</a>
-        </div>
-      </div>
-
-      <div class="prod-card">
-        <div class="prod-img"><span class="ph">🚛</span><span>Photo coming soon</span></div>
-        <div class="prod-body">
-          <h3>Truck Clutch Parts</h3>
-          <p>Truck range — product details coming soon.</p>
-          <div class="prod-price">Price: Ask on WhatsApp</div>
-          <a class="btn btn-wa" href="https://wa.me/923079792091?text=Assalam-o-Alaikum%2C%20mujhe%20Truck%20Clutch%20Parts%20ki%20price%20chahiye" target="_blank" rel="noopener">💬 Ask Price</a>
-        </div>
-      </div>
-
-      <div class="prod-card">
-        <div class="prod-img"><span class="ph">🚌</span><span>Photo coming soon</span></div>
-        <div class="prod-body">
-          <h3>Bus Clutch Parts</h3>
-          <p>Bus range — product details coming soon.</p>
-          <div class="prod-price">Price: Ask on WhatsApp</div>
-          <a class="btn btn-wa" href="https://wa.me/923079792091?text=Assalam-o-Alaikum%2C%20mujhe%20Bus%20Clutch%20Parts%20ki%20price%20chahiye" target="_blank" rel="noopener">💬 Ask Price</a>
-        </div>
-      </div>
-
+    <div class="section-head">
+      <span class="kicker">Our Products</span>
+      <h2>Clutch <span>Products</span></h2>
+      <p>Product photos, models and prices are being added. For any part, message us on WhatsApp and we will confirm price and availability.</p>
     </div>
-    <p class="note">Don't see your part? Message us on WhatsApp with your vehicle model — we will check availability for you.</p>
-  </div>
-</section>
-
-<!-- ================= ORDER ================= -->
-<section class="alt" id="order">
-  <div class="wrap">
-    <h2 class="sec-title">How to Order</h2>
-    <div class="divider"></div>
-    <p class="sec-sub">WhatsApp is the fastest way to order. Or fill the form below — it will open WhatsApp with your order ready to send.</p>
-    <div class="order-grid">
-      <div class="steps">
-        <div class="step"><div class="num">1</div><div><h4>Tell us the part</h4><p>Send the part name and your vehicle (truck / trailer / bus) model on WhatsApp, or fill the form.</p></div></div>
-        <div class="step"><div class="num">2</div><div><h4>Confirm price &amp; pay 50% advance</h4><p>We confirm availability and price. Pay 50% advance via JazzCash, Easypaisa or bank transfer.</p></div></div>
-        <div class="step"><div class="num">3</div><div><h4>Delivery &amp; remaining payment</h4><p>Your part is dispatched all over Pakistan. Pay the remaining 50% after receiving the goods.</p></div></div>
+    <div class="toolbar">
+      <div class="chips" id="chips">
+        <button class="chip active" data-filter="all">All Products</button>
+        <button class="chip" data-filter="clutch-plate">Clutch Plate</button>
+        <button class="chip" data-filter="complete-clutch">Complete Clutch Parts</button>
+        <button class="chip" data-filter="truck">Truck</button>
+        <button class="chip" data-filter="trailer">Trailer</button>
+        <button class="chip" data-filter="bus">Bus</button>
       </div>
-
-      <form class="order-form" id="orderForm">
-        <label for="f-name">Your Name *</label>
-        <input id="f-name" type="text" placeholder="e.g. Muhammad Ali" required>
-        <label for="f-phone">Your Mobile Number *</label>
-        <input id="f-phone" type="tel" placeholder="e.g. 03xx-xxxxxxx" required>
-        <label for="f-part">Part Needed *</label>
-        <select id="f-part" required>
-          <option value="">— Select part —</option>
-          <option>Clutch Plate</option>
-          <option>Complete Clutch Parts / Set</option>
-          <option>Truck Clutch Parts</option>
-          <option>Trailer Clutch Parts</option>
-          <option>Bus Clutch Parts</option>
-          <option>Other (write in details)</option>
+      <div class="sortbox">
+        <label for="sortSel">Sort:</label>
+        <select id="sortSel">
+          <option value="featured">Featured</option>
+          <option value="az">Name A–Z</option>
+          <option value="za">Name Z–A</option>
         </select>
-        <label for="f-vehicle">Vehicle Model</label>
-        <input id="f-vehicle" type="text" placeholder="e.g. Hino, Isuzu, Nissan — model &amp; year">
-        <label for="f-city">Delivery City *</label>
-        <input id="f-city" type="text" placeholder="e.g. Karachi" required>
-        <label for="f-details">Details</label>
-        <textarea id="f-details" rows="3" placeholder="Quantity, quality (special / normal), or anything else…"></textarea>
-        <button type="submit" class="btn btn-wa">💬 Send Order on WhatsApp</button>
-        <p class="form-note">This opens WhatsApp with your order message ready — just press send.</p>
+      </div>
+    </div>
+
+    <!--
+      ============================================================
+      REAL PRODUCTS: jab asal products ki photos/names/prices aayein,
+      neeche wale placeholder cards ko copy karke data bhar dein:
+      - data-cat: clutch-plate / complete-clutch
+      - data-vehicle: truck / trailer / bus
+      - data-quality: special / normal
+      - photo: <img src="product-photo.jpg"> prod-photo ke andar
+      - price: prod-price mein asal price likhein
+      ============================================================
+    -->
+    <div class="prod-grid" id="prodGrid">
+      <article class="prod-card" data-cat="clutch-plate" data-vehicle="truck" data-quality="special" data-name="Truck Clutch Plate — Special Quality">
+        <div class="prod-photo"><span class="badge soon">Coming Soon</span>⚙️</div>
+        <div class="prod-body">
+          <div class="prod-fit">✓ Fits: Truck</div>
+          <div class="prod-name">Truck Clutch Plate — Special Quality</div>
+          <div class="prod-meta">100% pure material · Heavy duty</div>
+          <div class="prod-row"><span class="prod-price">Price on WhatsApp</span><span class="stock">Ask availability</span></div>
+          <button class="prod-order" data-order="Truck Clutch Plate — Special Quality">💬 Order on WhatsApp</button>
+        </div>
+      </article>
+
+      <article class="prod-card" data-cat="clutch-plate" data-vehicle="truck" data-quality="normal" data-name="Truck Clutch Plate — Normal Quality">
+        <div class="prod-photo"><span class="badge soon">Coming Soon</span>⚙️</div>
+        <div class="prod-body">
+          <div class="prod-fit">✓ Fits: Truck</div>
+          <div class="prod-name">Truck Clutch Plate — Normal Quality</div>
+          <div class="prod-meta">Reliable everyday performance</div>
+          <div class="prod-row"><span class="prod-price">Price on WhatsApp</span><span class="stock">Ask availability</span></div>
+          <button class="prod-order" data-order="Truck Clutch Plate — Normal Quality">💬 Order on WhatsApp</button>
+        </div>
+      </article>
+
+      <article class="prod-card" data-cat="complete-clutch" data-vehicle="trailer" data-quality="special" data-name="Trailer Complete Clutch Set — Special Quality">
+        <div class="prod-photo"><span class="badge soon">Coming Soon</span>🔩</div>
+        <div class="prod-body">
+          <div class="prod-fit">✓ Fits: Trailer</div>
+          <div class="prod-name">Trailer Complete Clutch Set — Special Quality</div>
+          <div class="prod-meta">Complete assembly · 100% pure material</div>
+          <div class="prod-row"><span class="prod-price">Price on WhatsApp</span><span class="stock">Ask availability</span></div>
+          <button class="prod-order" data-order="Trailer Complete Clutch Set — Special Quality">💬 Order on WhatsApp</button>
+        </div>
+      </article>
+
+      <article class="prod-card" data-cat="complete-clutch" data-vehicle="bus" data-quality="special" data-name="Bus Complete Clutch Set — Special Quality">
+        <div class="prod-photo"><span class="badge soon">Coming Soon</span>🔩</div>
+        <div class="prod-body">
+          <div class="prod-fit">✓ Fits: Bus</div>
+          <div class="prod-name">Bus Complete Clutch Set — Special Quality</div>
+          <div class="prod-meta">Complete assembly · Smooth engagement</div>
+          <div class="prod-row"><span class="prod-price">Price on WhatsApp</span><span class="stock">Ask availability</span></div>
+          <button class="prod-order" data-order="Bus Complete Clutch Set — Special Quality">💬 Order on WhatsApp</button>
+        </div>
+      </article>
+
+      <article class="prod-card" data-cat="clutch-plate" data-vehicle="trailer" data-quality="normal" data-name="Trailer Clutch Plate — Normal Quality">
+        <div class="prod-photo"><span class="badge soon">Coming Soon</span>⚙️</div>
+        <div class="prod-body">
+          <div class="prod-fit">✓ Fits: Trailer</div>
+          <div class="prod-name">Trailer Clutch Plate — Normal Quality</div>
+          <div class="prod-meta">Strong grip · Long service life</div>
+          <div class="prod-row"><span class="prod-price">Price on WhatsApp</span><span class="stock">Ask availability</span></div>
+          <button class="prod-order" data-order="Trailer Clutch Plate — Normal Quality">💬 Order on WhatsApp</button>
+        </div>
+      </article>
+
+      <article class="prod-card" data-cat="clutch-plate" data-vehicle="bus" data-quality="normal" data-name="Bus Clutch Plate — Normal Quality">
+        <div class="prod-photo"><span class="badge soon">Coming Soon</span>⚙️</div>
+        <div class="prod-body">
+          <div class="prod-fit">✓ Fits: Bus</div>
+          <div class="prod-name">Bus Clutch Plate — Normal Quality</div>
+          <div class="prod-meta">Comfortable drive · Dependable</div>
+          <div class="prod-row"><span class="prod-price">Price on WhatsApp</span><span class="stock">Ask availability</span></div>
+          <button class="prod-order" data-order="Bus Clutch Plate — Normal Quality">💬 Order on WhatsApp</button>
+        </div>
+      </article>
+
+      <article class="prod-card" data-cat="complete-clutch" data-vehicle="truck" data-quality="special" data-name="Truck Complete Clutch Set — Special Quality">
+        <div class="prod-photo"><span class="badge soon">Coming Soon</span>🔩</div>
+        <div class="prod-body">
+          <div class="prod-fit">✓ Fits: Truck</div>
+          <div class="prod-name">Truck Complete Clutch Set — Special Quality</div>
+          <div class="prod-meta">Complete assembly · Heavy duty</div>
+          <div class="prod-row"><span class="prod-price">Price on WhatsApp</span><span class="stock">Ask availability</span></div>
+          <button class="prod-order" data-order="Truck Complete Clutch Set — Special Quality">💬 Order on WhatsApp</button>
+        </div>
+      </article>
+
+      <article class="prod-card" data-cat="complete-clutch" data-vehicle="bus" data-quality="normal" data-name="Bus Complete Clutch Set — Normal Quality">
+        <div class="prod-photo"><span class="badge soon">Coming Soon</span>🔩</div>
+        <div class="prod-body">
+          <div class="prod-fit">✓ Fits: Bus</div>
+          <div class="prod-name">Bus Complete Clutch Set — Normal Quality</div>
+          <div class="prod-meta">Complete assembly · Great value</div>
+          <div class="prod-row"><span class="prod-price">Price on WhatsApp</span><span class="stock">Ask availability</span></div>
+          <button class="prod-order" data-order="Bus Complete Clutch Set — Normal Quality">💬 Order on WhatsApp</button>
+        </div>
+      </article>
+    </div>
+    <div class="empty-msg" id="emptyMsg">No products match your selection. <a href="https://wa.me/923079792091" target="_blank" rel="noopener" style="color:var(--green);font-weight:700">Ask us on WhatsApp</a> — we will help you find the right part.</div>
+    <p class="prod-note">Full product range with photos and prices is coming soon. Need a part today? <a href="https://wa.me/923079792091?text=Assalam-o-Alaikum%2C%20mujhe%20clutch%20part%20ki%20price%20chahiye." target="_blank" rel="noopener">Message us on WhatsApp</a> for price and availability.</p>
+  </div>
+</section>
+
+<!-- ================= WHY CHOOSE US ================= -->
+<section id="why">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="kicker">Why Choose Us</span>
+      <h2>The Shahbaz Auto's <span>Promise</span></h2>
+      <p>A family business serving Pakistan's transport industry from Misri Shah, Lahore — the heart of the auto parts market.</p>
+    </div>
+    <div class="why-grid">
+      <div class="why-card">
+        <div class="w-ico">🏆</div>
+        <h3>Trusted Since 1996</h3>
+        <p>Nearly three decades of experience in clutch parts for trucks, trailers and buses. Our customers come back because our parts last.</p>
+      </div>
+      <div class="why-card">
+        <div class="w-ico">💎</div>
+        <h3>100% Pure Material</h3>
+        <p>Our Special quality range is made with 100% pure material for maximum grip and life. Normal quality is also available for every budget.</p>
+      </div>
+      <div class="why-card">
+        <div class="w-ico">🚚</div>
+        <h3>Delivery All Over Pakistan</h3>
+        <p>Order from anywhere in Pakistan. We dispatch by cargo, road or railway — whichever suits you best.</p>
+      </div>
+      <div class="why-card">
+        <div class="w-ico">🤝</div>
+        <h3>Easy Payment Terms</h3>
+        <p>Pay only 50% advance with your order and the remaining 50% after receiving your goods. JazzCash, Easypaisa and bank transfer accepted.</p>
+      </div>
+      <div class="why-card">
+        <div class="w-ico">🎯</div>
+        <h3>Right Part, First Time</h3>
+        <p>Tell us your vehicle on WhatsApp and we will confirm the exact fitting part before you pay — no guesswork, no wrong parts.</p>
+      </div>
+      <div class="why-card">
+        <div class="w-ico">📍</div>
+        <h3>Misri Shah, Lahore</h3>
+        <p>Visit us at 22 Asim Road, Gali No. 3, Misri Shah, Lahore — open 9 AM to 9 PM. Call or WhatsApp before you come.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= HOW TO ORDER ================= -->
+<section class="order" id="order">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="kicker">How To Order</span>
+      <h2>Order in <span>3 Easy Steps</span></h2>
+      <p>No complicated checkout — order on WhatsApp the way Pakistan orders everything.</p>
+    </div>
+    <div class="steps">
+      <div class="step"><span class="num">1</span><h3>Choose Your Part</h3><p>Pick your vehicle and part above, or simply tell us your vehicle on WhatsApp — we will confirm the right part and price.</p></div>
+      <div class="step"><span class="num">2</span><h3>Pay 50% Advance</h3><p>Confirm your order with 50% advance via JazzCash, Easypaisa or bank transfer. We dispatch your part right away.</p></div>
+      <div class="step"><span class="num">3</span><h3>Receive &amp; Pay Rest</h3><p>Your part reaches you by cargo, road or railway. Pay the remaining 50% after receiving your goods.</p></div>
+    </div>
+    <div class="order-form">
+      <h3>📝 Place Your Order</h3>
+      <p class="of-sub">Fill this form — it will open WhatsApp with your order ready to send to <strong>0307-9792091</strong>.</p>
+      <form id="orderForm">
+        <div class="form-grid">
+          <div class="field"><label for="oName">Your Name *</label><input id="oName" type="text" placeholder="e.g. Muhammad Ali" required></div>
+          <div class="field"><label for="oPhone">Your Mobile Number *</label><input id="oPhone" type="tel" placeholder="03xx-xxxxxxx" required></div>
+          <div class="field"><label for="oVehicle">Vehicle Type *</label>
+            <select id="oVehicle" required>
+              <option value="">Select vehicle…</option>
+              <option>Truck</option><option>Trailer</option><option>Bus</option>
+            </select>
+          </div>
+          <div class="field"><label for="oPart">Part Needed *</label>
+            <select id="oPart" required>
+              <option value="">Select part…</option>
+              <option>Clutch Plate</option><option>Complete Clutch Parts</option><option>Other / Not sure — please guide me</option>
+            </select>
+          </div>
+          <div class="field"><label for="oQuality">Quality</label>
+            <select id="oQuality">
+              <option>Special (100% Pure)</option><option>Normal</option><option>Please advise</option>
+            </select>
+          </div>
+          <div class="field"><label for="oQty">Quantity</label><input id="oQty" type="number" min="1" value="1"></div>
+          <div class="field full"><label for="oCity">Delivery City *</label><input id="oCity" type="text" placeholder="e.g. Karachi" required></div>
+          <div class="field full"><label for="oNote">Vehicle Model / Any Detail (optional)</label><textarea id="oNote" rows="3" placeholder="Vehicle model, year, or anything else we should know…"></textarea></div>
+        </div>
+        <button class="btn btn-wa" type="submit">💬 Send Order on WhatsApp</button>
       </form>
     </div>
   </div>
@@ -316,26 +595,30 @@
 <!-- ================= DELIVERY & PAYMENT ================= -->
 <section id="delivery">
   <div class="wrap">
-    <h2 class="sec-title">Delivery &amp; Payment</h2>
-    <div class="divider"></div>
+    <div class="section-head">
+      <span class="kicker">Delivery &amp; Payment</span>
+      <h2>Clear Terms, <span>No Surprises</span></h2>
+      <p>Simple and honest terms — the same way we have done business since 1996.</p>
+    </div>
     <div class="dp-grid">
       <div class="dp-card">
-        <h3>🚚 Delivery</h3>
-        <ul>
-          <li><b>All over Pakistan</b> — we dispatch to every city.</li>
-          <li>Delivery (bilti / cargo) charges are <b>paid by the customer</b>, as applicable.</li>
-          <li><b>Cargo:</b> 2–3 days delivery.</li>
-          <li><b>By road:</b> maximum 4 days delivery.</li>
-          <li><b>Railway cargo:</b> separate option — delivery in 2 days.</li>
-        </ul>
+        <h3><span class="d-ico">🚚</span> Delivery — All Over Pakistan</h3>
+        <table>
+          <tr><th>Method</th><th>Delivery Time</th></tr>
+          <tr><td>Cargo (Bilti)</td><td>2 – 3 days</td></tr>
+          <tr><td>By Road</td><td>Maximum 4 days</td></tr>
+          <tr><td>Railway Cargo</td><td>2 days</td></tr>
+        </table>
+        <p style="margin-top:14px;color:var(--muted);font-size:.92rem">Delivery charges (bilti / cargo) are paid by the customer as per actual charges. We will confirm the delivery method and charges with you on WhatsApp before dispatch.</p>
       </div>
       <div class="dp-card">
-        <h3>💳 Payment</h3>
-        <ul>
-          <li><b>50% advance</b> with the order to confirm it.</li>
-          <li><b>Remaining 50%</b> after receiving the goods.</li>
-          <li>We accept <b>JazzCash</b>, <b>Easypaisa</b> and <b>Bank Transfer</b>.</li>
-          <li>Payment details are shared on WhatsApp when you order.</li>
+        <h3><span class="d-ico">💳</span> Payment Terms</h3>
+        <div class="pay-highlight"><strong>50% advance</strong> with your order · <strong>50% after delivery</strong> — pay the rest only when your goods reach you.</div>
+        <ul class="pay-list">
+          <li><span class="tick">✓</span> JazzCash accepted</li>
+          <li><span class="tick">✓</span> Easypaisa accepted</li>
+          <li><span class="tick">✓</span> Bank transfer accepted</li>
+          <li><span class="tick">✓</span> Payment details shared on WhatsApp when you order</li>
         </ul>
       </div>
     </div>
@@ -343,24 +626,32 @@
 </section>
 
 <!-- ================= CONTACT ================= -->
-<section class="alt" id="contact">
+<section class="contact" id="contact">
   <div class="wrap">
-    <h2 class="sec-title">Contact Us</h2>
-    <div class="divider"></div>
+    <div class="section-head">
+      <span class="kicker">Contact Us</span>
+      <h2>Get In <span>Touch</span></h2>
+      <p>Call or WhatsApp us — we reply during business hours, 9 AM to 9 PM.</p>
+    </div>
     <div class="contact-grid">
       <div class="contact-card">
-        <div class="contact-row"><span class="ic">👤</span><div><b>Faizan Shahbaz</b><span>Owner — Shahbaz Auto's</span></div></div>
-        <div class="contact-row"><span class="ic">📞</span><div><b>Call / WhatsApp</b><a href="tel:+923079792091">0307-9792091</a></div></div>
-        <div class="contact-row"><span class="ic">📞</span><div><b>Call / WhatsApp</b><a href="tel:+923214048557">0321-4048557</a></div></div>
-        <div class="contact-row"><span class="ic">✉️</span><div><b>Email</b><a href="mailto:ch7188795@gmail.com">ch7188795@gmail.com</a></div></div>
-        <div class="contact-row"><span class="ic">🕘</span><div><b>Business Hours</b><span>9 AM to 9 PM</span></div></div>
-        <div class="contact-row"><span class="ic">📍</span><div><b>Address</b><span>22 Asim Road, Gali No. 3, Misri Shah, Lahore, Pakistan</span></div></div>
+        <h3>Shahbaz Auto's — شہباز آٹوز</h3>
+        <div class="c-row"><div class="c-ico">👤</div><div><div class="c-label">Owner</div><div class="c-val">Faizan Shahbaz</div></div></div>
+        <div class="c-row"><div class="c-ico">📞</div><div><div class="c-label">Phone / WhatsApp</div><div class="c-val"><a href="tel:+923079792091">0307-9792091</a> · <a href="tel:+923214048557">0321-4048557</a></div></div></div>
+        <div class="c-row"><div class="c-ico">✉️</div><div><div class="c-label">Email</div><div class="c-val"><a href="mailto:ch7188795@gmail.com">ch7188795@gmail.com</a></div></div></div>
+        <div class="c-row"><div class="c-ico">🕘</div><div><div class="c-label">Business Hours</div><div class="c-val">9:00 AM – 9:00 PM</div></div></div>
+        <div class="c-row"><div class="c-ico">📍</div><div><div class="c-label">Address</div><div class="c-val">22 Asim Road, Gali No. 3, Misri Shah, Lahore, Pakistan</div></div></div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:20px">
+          <a class="btn btn-wa" href="https://wa.me/923079792091?text=Assalam-o-Alaikum%2C%20mujhe%20clutch%20part%20ki%20maloomat%20chahiye." target="_blank" rel="noopener">💬 WhatsApp Us</a>
+          <a class="btn btn-outline" href="tel:+923079792091">📞 Call Now</a>
+        </div>
       </div>
-      <!-- Shop photo spot: replace this box with <img src="shop.jpg"> when the photo arrives -->
-      <div class="shop-photo">
-        <span class="ph">🏪</span>
-        <span>Shop photo coming soon</span>
-        <span style="font-size:.8rem">22 Asim Road, Gali No. 3, Misri Shah, Lahore (H8QJ+4J2)</span>
+      <!-- Shop / address photo: jab dukaan ki photo aaye to yahan <img> laga dein -->
+      <div class="map-spot">
+        <div class="m-ico">📍</div>
+        <div><strong style="color:#fff">Misri Shah, Lahore</strong><br>Plus Code: H8QJ+4J2</div>
+        <a href="https://www.google.com/maps/search/?api=1&query=H8QJ%2B4J2+Misri+Shah+Lahore" target="_blank" rel="noopener">Open in Google Maps →</a>
+        <div style="font-size:.85rem">Shop photo coming soon</div>
       </div>
     </div>
   </div>
@@ -369,46 +660,159 @@
 <!-- ================= FOOTER ================= -->
 <footer>
   <div class="wrap">
-    <img src="logo.png" alt="Shahbaz Auto's logo">
-    <div class="fname">SHAHBAZ AUTO'S — شہباز آٹوز</div>
-    <p>Clutch Plate &amp; Complete Clutch Parts — Truck | Trailer | Bus</p>
-    <p>Faizan Shahbaz · 0307-9792091 · 0321-4048557 · Misri Shah, Lahore</p>
-    <p>© <span id="year"></span> Shahbaz Auto's. All rights reserved.</p>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <img src="logo.png" alt="Shahbaz Auto's logo">
+        <div class="fb-name">SHAHBAZ <span>AUTO'S</span></div>
+        <p>Clutch Plate and Complete Clutch Parts for Truck, Trailer and Bus — 100% pure material, trusted since 1996, delivered all over Pakistan.</p>
+      </div>
+      <div>
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#finder">Find Parts</a></li>
+          <li><a href="#products">Products</a></li>
+          <li><a href="#order">How to Order</a></li>
+          <li><a href="#delivery">Delivery &amp; Payment</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Categories</h4>
+        <ul>
+          <li><a href="#products" data-catlink="clutch-plate">Clutch Plate</a></li>
+          <li><a href="#products" data-catlink="complete-clutch">Complete Clutch Parts</a></li>
+          <li><a href="#products" data-catlink="truck">Truck Clutch Parts</a></li>
+          <li><a href="#products" data-catlink="trailer">Trailer Clutch Parts</a></li>
+          <li><a href="#products" data-catlink="bus">Bus Clutch Parts</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li>👤 Faizan Shahbaz</li>
+          <li>📞 <a href="tel:+923079792091">0307-9792091</a></li>
+          <li>📞 <a href="tel:+923214048557">0321-4048557</a></li>
+          <li>✉️ <a href="mailto:ch7188795@gmail.com">ch7188795@gmail.com</a></li>
+          <li>📍 22 Asim Road, Gali No. 3, Misri Shah, Lahore</li>
+          <li>🕘 9 AM – 9 PM</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Shahbaz Auto's (شہباز آٹوز). All rights reserved.</span>
+      <span>Clutch Parts · Truck | Trailer | Bus · Since 1996</span>
+    </div>
   </div>
 </footer>
 
-<!-- Floating WhatsApp button -->
-<a class="wa-float" href="https://wa.me/923079792091?text=Assalam-o-Alaikum%2C%20mujhe%20clutch%20part%20chahiye" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
-  <svg viewBox="0 0 32 32"><path d="M16 3C9.4 3 4 8.4 4 15c0 2.3.6 4.5 1.8 6.5L4 29l7.7-1.7A12 12 0 0 0 16 29c6.6 0 12-5.4 12-12S22.6 3 16 3zm0 21.8c-1.8 0-3.6-.5-5.1-1.4l-.4-.2-3.8.8.8-3.7-.2-.4A9.8 9.8 0 0 1 6.2 15C6.2 9.6 10.6 5.2 16 5.2S25.8 9.6 25.8 15 21.4 24.8 16 24.8zm5.4-7.3c-.3-.1-1.7-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.4-1.5-.9-.8-1.5-1.8-1.6-2.1-.2-.3 0-.5.1-.6l.5-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.3 5.2 4.6.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.7-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3z"/></svg>
-</a>
+<a class="float-wa" href="https://wa.me/923079792091?text=Assalam-o-Alaikum%2C%20mujhe%20clutch%20part%20ki%20maloomat%20chahiye." target="_blank" rel="noopener" aria-label="Chat on WhatsApp">💬</a>
 
 <script>
-  document.getElementById('year').textContent = new Date().getFullYear();
+  var WA_NUMBER = '923079792091';
+  var grid = document.getElementById('prodGrid');
+  var cards = Array.prototype.slice.call(grid.querySelectorAll('.prod-card'));
+  var emptyMsg = document.getElementById('emptyMsg');
+  var state = { filter:'all', vehicle:'', category:'', quality:'', search:'', sort:'featured' };
 
-  // Order form -> WhatsApp message to 0307-9792091 (change this number here if needed)
-  var WHATSAPP_NUMBER = '923079792091';
-  document.getElementById('orderForm').addEventListener('submit', function (e) {
+  function applyFilters(){
+    var visible = 0;
+    cards.forEach(function(card){
+      var ok = true;
+      if(state.filter !== 'all'){
+        if(['clutch-plate','complete-clutch'].indexOf(state.filter) > -1 && card.dataset.cat !== state.filter) ok = false;
+        if(['truck','trailer','bus'].indexOf(state.filter) > -1 && card.dataset.vehicle !== state.filter) ok = false;
+      }
+      if(state.vehicle && card.dataset.vehicle !== state.vehicle) ok = false;
+      if(state.category && card.dataset.cat !== state.category) ok = false;
+      if(state.quality && card.dataset.quality !== state.quality) ok = false;
+      if(state.search && card.dataset.name.toLowerCase().indexOf(state.search) === -1) ok = false;
+      card.style.display = ok ? '' : 'none';
+      if(ok) visible++;
+    });
+    emptyMsg.style.display = visible ? 'none' : 'block';
+  }
+
+  function applySort(){
+    var sorted = cards.slice();
+    if(state.sort === 'az') sorted.sort(function(a,b){ return a.dataset.name.localeCompare(b.dataset.name); });
+    if(state.sort === 'za') sorted.sort(function(a,b){ return b.dataset.name.localeCompare(a.dataset.name); });
+    sorted.forEach(function(c){ grid.appendChild(c); });
+  }
+
+  // Filter chips
+  document.getElementById('chips').addEventListener('click', function(e){
+    var btn = e.target.closest('.chip'); if(!btn) return;
+    this.querySelectorAll('.chip').forEach(function(c){ c.classList.remove('active'); });
+    btn.classList.add('active');
+    state.filter = btn.dataset.filter;
+    state.vehicle = ''; state.category = ''; state.quality = '';
+    document.getElementById('fVehicle').value = '';
+    document.getElementById('fCategory').value = '';
+    document.getElementById('fQuality').value = '';
+    applyFilters();
+  });
+
+  // Sort
+  document.getElementById('sortSel').addEventListener('change', function(){
+    state.sort = this.value; applySort();
+  });
+
+  // Parts finder
+  document.getElementById('findBtn').addEventListener('click', function(){
+    state.vehicle = document.getElementById('fVehicle').value;
+    state.category = document.getElementById('fCategory').value;
+    state.quality = document.getElementById('fQuality').value;
+    state.filter = 'all';
+    document.querySelectorAll('#chips .chip').forEach(function(c){ c.classList.toggle('active', c.dataset.filter === 'all'); });
+    applyFilters();
+    document.getElementById('products').scrollIntoView({behavior:'smooth'});
+  });
+
+  // Category links (cards + footer)
+  document.querySelectorAll('[data-catlink]').forEach(function(link){
+    link.addEventListener('click', function(){
+      var f = this.dataset.catlink;
+      state.filter = f; state.vehicle=''; state.category=''; state.quality='';
+      document.querySelectorAll('#chips .chip').forEach(function(c){ c.classList.toggle('active', c.dataset.filter === f); });
+      applyFilters();
+    });
+  });
+
+  // Header search
+  document.getElementById('searchForm').addEventListener('submit', function(e){
     e.preventDefault();
-    var name = document.getElementById('f-name').value.trim();
-    var phone = document.getElementById('f-phone').value.trim();
-    var part = document.getElementById('f-part').value;
-    var vehicle = document.getElementById('f-vehicle').value.trim();
-    var city = document.getElementById('f-city').value.trim();
-    var details = document.getElementById('f-details').value.trim();
+    state.search = document.getElementById('searchInput').value.trim().toLowerCase();
+    applyFilters();
+    document.getElementById('products').scrollIntoView({behavior:'smooth'});
+  });
+  document.getElementById('searchInput').addEventListener('input', function(){
+    state.search = this.value.trim().toLowerCase(); applyFilters();
+  });
 
+  // Product WhatsApp order buttons
+  document.querySelectorAll('.prod-order').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var msg = 'Assalam-o-Alaikum, mujhe ye part chahiye: ' + this.dataset.order + '. Price aur availability bata dein.';
+      window.open('https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(msg), '_blank');
+    });
+  });
+
+  // Order form -> WhatsApp
+  document.getElementById('orderForm').addEventListener('submit', function(e){
+    e.preventDefault();
     var lines = [
-      'Assalam-o-Alaikum, main Shahbaz Auto\'s ki website se order kar raha hun.',
-      '',
-      'Name: ' + name,
-      'Mobile: ' + phone,
-      'Part Needed: ' + part
+      'Assalam-o-Alaikum, main Shahbaz Auto\'s website se order kar raha hun:',
+      'Name: ' + document.getElementById('oName').value,
+      'Mobile: ' + document.getElementById('oPhone').value,
+      'Vehicle: ' + document.getElementById('oVehicle').value,
+      'Part: ' + document.getElementById('oPart').value,
+      'Quality: ' + document.getElementById('oQuality').value,
+      'Quantity: ' + document.getElementById('oQty').value,
+      'Delivery City: ' + document.getElementById('oCity').value
     ];
-    if (vehicle) lines.push('Vehicle Model: ' + vehicle);
-    lines.push('Delivery City: ' + city);
-    if (details) lines.push('Details: ' + details);
-
-    var url = 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(lines.join('\n'));
-    window.open(url, '_blank');
+    var note = document.getElementById('oNote').value.trim();
+    if(note) lines.push('Detail: ' + note);
+    window.open('https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(lines.join('\n')), '_blank');
   });
 </script>
 </body>
