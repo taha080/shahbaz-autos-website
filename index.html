@@ -284,25 +284,53 @@
     .footer-grid{grid-template-columns:1fr 1fr}
   }
   @media(max-width:760px){
-    section{padding:76px 0}
-    .hero{padding:150px 0 70px}
-    .header-in{flex-wrap:wrap}
-    .header-actions{margin-left:auto}
+    html{scroll-padding-top:92px}
+    section{padding:64px 0}
+    .section-head{margin-bottom:40px}
+    .section-head h2{font-size:clamp(1.9rem,7.5vw,2.6rem)}
+    .hero{padding:118px 0 64px}
+    .hero h1{font-size:clamp(2rem,10.5vw,2.9rem)}
+    .hero .urdu{font-size:1.2rem}
+    .hero p.sub{font-size:1.02rem}
+    .hero-banner-frame{margin-top:36px}
+    .hero-banner{height:auto}
+    .header-in{flex-wrap:nowrap;gap:8px;padding:12px 0}
+    .header-brand{gap:10px;flex:1 1 auto;min-width:0}
+    .header-actions{margin-left:0;flex:none;gap:8px}
+    .header-actions .btn{padding:9px 14px;font-size:12px;border-radius:999px}
     .brand .btag{display:none}
     .stats-grid{grid-template-columns:repeat(2,1fr)}
     .stat .num{font-size:2.3rem}
-    .cat-grid,.prod-grid{grid-template-columns:1fr 1fr}
+    .cat-grid,.prod-grid{grid-template-columns:1fr}
+    .cat-media{height:auto;aspect-ratio:3/2}
+    .cat-media img{object-fit:contain}
+    .cat-media::after{display:none}
     .why-grid,.contact-grid{grid-template-columns:1fr}
+    .dp-items{grid-template-columns:1fr}
     .finder-grid,.form-grid{grid-template-columns:1fr}
     .footer-grid{grid-template-columns:1fr}
     .dp-panel{padding:38px 24px}
     .quote-form{padding:32px 22px}
-    .searchbox input{width:150px}
+    .toolbar{flex-direction:column;align-items:stretch}
+    .toolbar-tools{width:100%}
+    .searchbox{flex:1}
+    .searchbox input{flex:1;width:auto;min-width:0;padding:12px 14px;font-size:16px}
+    .sortbox select{padding:12px 10px;font-size:16px}
+    .chip{padding:12px 16px}
+    .field select,.field input,.field textarea{font-size:16px}
+    .float-wa{width:52px;height:52px;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));font-size:1.5rem}
   }
   @media(max-width:640px){
+    .wrap{padding:0 18px}
     .header-actions .btn-call{display:none}
-    .header-logo{width:56px;height:56px}
-    header.scrolled .header-logo{width:46px;height:46px}
+    .header-logo{width:48px;height:48px}
+    header.scrolled .header-logo{width:42px;height:42px}
+    .brand .bname{font-size:1.05rem}
+    .hero-ctas .btn{flex:1 1 240px}
+    .contact-card{padding:28px 20px}
+    .prod-meta{font-size:.9rem}
+    .dp-item span{font-size:.92rem}
+    .stat .lbl{font-size:.9rem}
   }
   @media(max-width:560px){
     .btn-extra{display:none}
@@ -315,6 +343,10 @@
     .header-logo{width:48px;height:48px}
     .brand .bname{font-size:1.05rem}
     .hero-banner-frame{box-shadow:8px 8px 0 var(--gold)}
+  }
+  @media(max-width:400px){
+    .header-actions .btn-gold{display:none}
+    .brand .bname{font-size:.98rem}
   }
 
   /* ---------- Reduced motion ---------- */
