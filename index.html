@@ -26,6 +26,7 @@
   ::selection{background:var(--gold);color:#000}
   a{color:inherit;text-decoration:none}
   img{max-width:100%;display:block}
+  .cat-grid>*,.prod-grid>*,.why-grid>*,.dp-items>*,.stats-grid>*,.finder-grid>*,.form-grid>*,.contact-grid>*,.footer-grid>*,.order-grid>*{min-width:0}
   button{font-family:inherit;cursor:pointer}
   .wrap{max-width:1240px;margin:0 auto;padding:0 24px;position:relative;z-index:1}
   section{padding:110px 0;position:relative}
@@ -194,9 +195,9 @@
   .step .num{flex:none;width:52px;height:52px;border-radius:50%;background:linear-gradient(180deg,var(--gold-bright),var(--gold));color:#000;font-family:'Anton',Impact,sans-serif;font-size:1.35rem;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 4px rgba(212,175,55,.22)}
   .step h3{color:var(--ink);font-size:1.45rem}
   .step p{color:var(--muted);font-size:.98rem;line-height:1.7;margin-top:6px;max-width:520px}
-  .order-media{position:relative;margin-top:10px}
+  .order-media{position:relative;margin:10px 16px 16px 0;max-width:100%}
   .order-media::before{content:"";position:absolute;inset:0;transform:translate(16px,16px);background:var(--ink)}
-  .order-media img{position:relative;width:100%;height:560px;object-fit:cover;border:3px solid var(--gold)}
+  .order-media img{position:relative;width:100%;max-width:100%;height:auto;border:3px solid var(--gold)}
   .order-media .om-tag{position:absolute;left:0;bottom:22px;background:var(--gold);color:#000;font-weight:800;letter-spacing:.12em;text-transform:uppercase;font-size:.78rem;padding:10px 16px;z-index:2}
 
   /* ---------- Delivery & payment (light section, dark panel) ---------- */
@@ -228,7 +229,7 @@
   .c-row:last-child{border-bottom:none}
   .c-ico{font-size:1.2rem;color:var(--gold-bright);flex:none;width:26px;text-align:center}
   .c-row .c-label{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted-l);font-weight:800}
-  .c-row .c-val{color:#fff;font-weight:600}
+  .c-row .c-val{color:#fff;font-weight:600;overflow-wrap:anywhere}
   .c-row a{color:var(--gold-bright)}
   .map-spot{background:var(--char);border:1px dashed var(--line-l);min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:34px;text-align:center;color:var(--muted-l)}
   .map-spot .m-ico{font-size:2.4rem;color:var(--gold-dark)}
@@ -243,7 +244,7 @@
   .footer-brand p{color:var(--muted-l);font-size:.93rem;margin-top:10px;max-width:320px;line-height:1.7}
   footer h4{color:var(--gold-bright);font-size:.8rem;letter-spacing:.22em;text-transform:uppercase;margin-bottom:18px;font-weight:800}
   footer ul{list-style:none}
-  footer ul li{margin-bottom:11px;font-size:.94rem;color:#d8d8d8}
+  footer ul li{margin-bottom:11px;font-size:.94rem;color:#d8d8d8;overflow-wrap:anywhere}
   footer ul li a:hover{color:var(--gold-bright)}
   .footer-bottom{border-top:1px solid var(--line-l);padding:20px 0;display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;font-size:.84rem;color:var(--muted-l)}
 
@@ -279,7 +280,7 @@
     .dp-items{grid-template-columns:1fr 1fr}
     .finder-grid{grid-template-columns:1fr 1fr}
     .order-grid{grid-template-columns:1fr}
-    .order-media img{height:340px}
+    .order-media img{height:auto}
     .footer-grid{grid-template-columns:1fr 1fr}
   }
   @media(max-width:760px){
