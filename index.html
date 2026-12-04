@@ -20,8 +20,8 @@
     --green:#25d366; --green-dark:#1da851;
   }
   *{margin:0;padding:0;box-sizing:border-box}
-  html{scroll-behavior:smooth;scroll-padding-top:96px}
-  body{font-family:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.65;font-size:16px;animation:pageIn .6s ease both}
+  html{scroll-behavior:smooth;scroll-padding-top:112px;overflow-x:hidden}
+  body{font-family:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.65;font-size:16px;animation:pageIn .6s ease both;overflow-x:hidden}
   @keyframes pageIn{from{opacity:0}to{opacity:1}}
   ::selection{background:var(--gold);color:#000}
   a{color:inherit;text-decoration:none}
@@ -60,25 +60,26 @@
 
   /* ---------- Header (transparent over hero, logo top-left) ---------- */
   header{position:absolute;top:0;left:0;right:0;z-index:60;color:var(--ink)}
-  .header-in{display:flex;align-items:center;gap:22px;padding:18px 0}
-  .header-brand{display:flex;align-items:center;gap:13px;flex:none}
-  .header-logo{width:54px;height:54px;object-fit:cover;border:2px solid var(--gold);flex:none}
-  .brand .bname{font-family:'Anton',Impact,sans-serif;font-size:1.3rem;letter-spacing:.03em;line-height:1.05;text-transform:uppercase}
+  .header-in{display:flex;align-items:center;flex-wrap:wrap;gap:10px 18px;padding:16px 0}
+  .header-brand{display:flex;align-items:center;gap:14px;flex:0 1 auto;min-width:0}
+  .header-logo{width:68px;height:68px;object-fit:cover;border:2px solid var(--gold);flex:none}
+  .brand .bname{font-family:'Anton',Impact,sans-serif;font-size:1.35rem;letter-spacing:.03em;line-height:1.05;text-transform:uppercase;white-space:nowrap}
   .brand .bname span{color:var(--gold-dark)}
-  .brand .btag{font-size:.66rem;letter-spacing:.26em;text-transform:uppercase;color:var(--muted);font-weight:700}
-  nav.mainnav{flex:1;display:flex;justify-content:center;gap:6px}
-  nav.mainnav a{padding:10px 13px;font-size:.84rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;position:relative}
+  .brand .btag{font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);font-weight:700;white-space:nowrap}
+  nav.mainnav{flex:1 1 auto;min-width:0;display:flex;justify-content:center;gap:2px}
+  nav.mainnav a{padding:10px 10px;font-size:.79rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;position:relative}
   nav.mainnav a::after{content:"";position:absolute;left:13px;right:13px;bottom:4px;height:3px;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .25s ease}
   nav.mainnav a:hover::after{transform:scaleX(1)}
-  .header-actions{display:flex;gap:10px;flex:none}
-  .header-actions .btn{padding:13px 20px;font-size:13px}
+  .header-actions{display:flex;gap:10px;flex:0 1 auto;align-items:center}
+  .header-actions .btn{padding:12px 16px;font-size:13px;white-space:nowrap}
+  .hamburger{display:none;width:46px;height:46px;flex:none;align-items:center;justify-content:center;background:transparent;border:2px solid currentColor;color:inherit;font-size:1.35rem;line-height:1}
   .mobile-nav{display:none}
   header.scrolled{position:fixed;background:rgba(10,10,10,.97);color:#fff;box-shadow:0 10px 30px rgba(0,0,0,.35)}
   header.scrolled .brand .bname span{color:var(--gold-bright)}
   header.scrolled .brand .btag{color:var(--muted-l)}
   header.scrolled .btn-outline-d{color:#fff;border-color:#fff}
   header.scrolled .btn-outline-d:hover{background:#fff;color:#000}
-  header.scrolled .header-logo{width:44px;height:44px}
+  header.scrolled .header-logo{width:52px;height:52px}
   header.scrolled .header-in{padding:11px 0}
 
   /* ---------- Hero (light) ---------- */
@@ -236,7 +237,7 @@
   /* ---------- Footer (dark) ---------- */
   footer{background:#000;color:#fff;padding:80px 0 0}
   .footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px;padding-bottom:46px}
-  .footer-brand img{width:58px;height:58px;object-fit:cover;border:2px solid var(--gold);margin-bottom:16px}
+  .footer-brand img{width:86px;height:86px;object-fit:cover;border:2px solid var(--gold);margin-bottom:18px}
   .footer-brand .fb-name{font-family:'Anton',Impact,sans-serif;font-size:1.35rem;letter-spacing:.03em;text-transform:uppercase}
   .footer-brand .fb-name span{color:var(--gold-bright)}
   .footer-brand p{color:var(--muted-l);font-size:.93rem;margin-top:10px;max-width:320px;line-height:1.7}
@@ -255,11 +256,23 @@
   .reveal.revealed{opacity:1;transform:none}
 
   /* ---------- Responsive ---------- */
-  @media(max-width:1080px){
+  @media(max-width:1280px){
+    .brand .btag{display:none}
+  }
+  @media(max-width:1150px){
     nav.mainnav{display:none}
-    .mobile-nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding:0 0 12px}
-    .mobile-nav::-webkit-scrollbar{display:none}
-    .mobile-nav a{padding:9px 12px;font-size:.8rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
+    .hamburger{display:inline-flex}
+    .header-actions{margin-left:auto}
+    header.nav-open{background:rgba(250,248,243,.98);box-shadow:0 14px 30px rgba(0,0,0,.16)}
+    header.scrolled.nav-open{background:rgba(10,10,10,.98)}
+    .mobile-nav{display:none;flex-direction:column;gap:2px;padding:6px 0 18px}
+    header.nav-open .mobile-nav{display:flex}
+    .mobile-nav a{padding:12px 10px;font-size:.9rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;border-bottom:1px solid var(--line-d)}
+    header.scrolled .mobile-nav a{border-bottom-color:var(--line-l)}
+    .mobile-nav .m-ctas{display:flex;flex-wrap:wrap;gap:10px;padding-top:16px}
+    .mobile-nav .m-ctas .btn{flex:1 1 200px}
+  }
+  @media(max-width:1080px){
     .cat-grid{grid-template-columns:1fr 1fr}
     .prod-grid{grid-template-columns:repeat(3,1fr)}
     .why-grid{grid-template-columns:1fr 1fr}
@@ -285,11 +298,20 @@
     .quote-form{padding:32px 22px}
     .searchbox input{width:150px}
   }
+  @media(max-width:640px){
+    .header-actions .btn-call{display:none}
+    .header-logo{width:56px;height:56px}
+    header.scrolled .header-logo{width:46px;height:46px}
+  }
+  @media(max-width:560px){
+    .btn-extra{display:none}
+  }
   @media(max-width:480px){
     .prod-grid{grid-template-columns:1fr}
     .cat-grid{grid-template-columns:1fr}
     .dp-items{grid-template-columns:1fr}
     .header-actions .btn{padding:11px 13px;font-size:12px}
+    .header-logo{width:48px;height:48px}
     .brand .bname{font-size:1.05rem}
     .hero-banner-frame{box-shadow:8px 8px 0 var(--gold)}
   }
@@ -320,20 +342,25 @@
         <a href="#categories">Categories</a>
         <a href="#products">Products</a>
         <a href="#order">How to Order</a>
-        <a href="#delivery">Delivery &amp; Payment</a>
+        <a href="#delivery">Delivery</a>
         <a href="#contact">Contact</a>
       </nav>
       <div class="header-actions">
-        <a class="btn btn-gold" href="https://wa.me/923079792091?text=Assalam-o-Alaikum%2C%20mujhe%20clutch%20part%20order%20karna%20hai." target="_blank" rel="noopener">💬 Order on WhatsApp</a>
-        <a class="btn btn-outline-d" href="tel:+923079792091">📞 Call Now</a>
+        <a class="btn btn-gold" href="https://wa.me/923079792091?text=Assalam-o-Alaikum%2C%20mujhe%20clutch%20part%20order%20karna%20hai." target="_blank" rel="noopener">💬 Order <span class="btn-extra">on WhatsApp</span></a>
+        <a class="btn btn-outline-d btn-call" href="tel:+923079792091">📞 Call Now</a>
+        <button class="hamburger" id="hamburgerBtn" type="button" aria-label="Open menu" aria-expanded="false">☰</button>
       </div>
     </div>
-    <nav class="mobile-nav">
+    <nav class="mobile-nav" id="mobileNav">
       <a href="#categories">Categories</a>
       <a href="#products">Products</a>
       <a href="#order">How to Order</a>
       <a href="#delivery">Delivery &amp; Payment</a>
       <a href="#contact">Contact</a>
+      <div class="m-ctas">
+        <a class="btn btn-gold" href="https://wa.me/923079792091?text=Assalam-o-Alaikum%2C%20mujhe%20clutch%20part%20order%20karna%20hai." target="_blank" rel="noopener">💬 Order on WhatsApp</a>
+        <a class="btn btn-outline-d" href="tel:+923079792091">📞 Call Now</a>
+      </div>
     </nav>
   </div>
 </header>
@@ -945,6 +972,26 @@
     if(!ticking){ ticking = true; requestAnimationFrame(onScrollFx); }
   }, {passive: true});
   onScrollFx();
+
+  // Hamburger menu (small screens)
+  var hamburgerBtn = document.getElementById('hamburgerBtn');
+  var mobileNav = document.getElementById('mobileNav');
+  function closeMobileNav(){
+    if(headerEl) headerEl.classList.remove('nav-open');
+    if(hamburgerBtn){ hamburgerBtn.setAttribute('aria-expanded', 'false'); hamburgerBtn.setAttribute('aria-label', 'Open menu'); hamburgerBtn.textContent = '☰'; }
+  }
+  if(hamburgerBtn && headerEl){
+    hamburgerBtn.addEventListener('click', function(){
+      var open = headerEl.classList.toggle('nav-open');
+      hamburgerBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      hamburgerBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+      hamburgerBtn.textContent = open ? '✕' : '☰';
+    });
+  }
+  if(mobileNav){
+    mobileNav.querySelectorAll('a').forEach(function(a){ a.addEventListener('click', closeMobileNav); });
+  }
+  window.addEventListener('resize', function(){ if(window.innerWidth > 1150) closeMobileNav(); });
 </script>
 </body>
 </html>
