@@ -349,6 +349,84 @@
     .brand .bname{font-size:.98rem}
   }
 
+  /* ---------- Mobile action bar (phones only) ---------- */
+  .action-bar{display:none}
+
+  /* ---------- Mobile perfection pass (≤760px) ---------- */
+  @media(max-width:760px){
+    /* Sticky bottom action bar — Call + WhatsApp always one thumb away */
+    .action-bar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:80;background:#0a0a0a;border-top:2px solid var(--gold);box-shadow:0 -8px 24px rgba(0,0,0,.35);padding-bottom:env(safe-area-inset-bottom)}
+    .action-bar a{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;min-height:56px;padding:14px 8px;font-weight:800;font-size:15px;letter-spacing:.04em;text-transform:uppercase;text-align:center}
+    .action-bar .ab-call{background:#0a0a0a;color:#fff}
+    .action-bar .ab-wa{background:var(--green);color:#06280f}
+    .float-wa{display:none}
+    footer{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
+
+    /* Hero fits the first phone screen */
+    .hero{padding:104px 0 56px}
+    .hero .eyebrow{margin-bottom:10px}
+    .hero .urdu{margin-top:12px}
+    .hero p.sub{margin-top:14px}
+    .hero-ctas{margin-top:26px;gap:12px}
+    .hero-ctas .btn{min-height:54px}
+    .hero-trust{margin-top:20px;font-size:.78rem;line-height:1.7}
+    .hero-banner-frame{margin-top:32px}
+    .eyebrow{font-size:.76rem;letter-spacing:.16em}
+
+    /* Thumb-friendly targets (≥48px) */
+    .btn{min-height:48px}
+    .hamburger{width:48px;height:48px}
+    .header-actions .btn{min-height:48px}
+    .chip{min-height:48px;display:inline-flex;align-items:center;white-space:nowrap;flex:none}
+    .chips{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding-bottom:4px;max-width:100%}
+    .chips::-webkit-scrollbar{display:none}
+    .toolbar-tools{flex-direction:column;align-items:stretch;gap:10px}
+    .searchbox input{min-height:48px}
+    .searchbox button{min-height:48px;padding:0 18px}
+    .sortbox{justify-content:space-between}
+    .sortbox select{min-height:48px;flex:1}
+    .prod-order{min-height:52px;font-size:14px}
+    .mobile-nav a{min-height:54px;display:flex;align-items:center;padding:16px 8px;font-size:1rem}
+    .mobile-nav .m-ctas .btn{min-height:54px}
+    footer ul li a{display:inline-block;padding:7px 0}
+    .c-val{font-size:1.02rem}
+
+    /* Readable text — no tiny grey print */
+    .prod-fit{font-size:.8rem}
+    .badge{font-size:.72rem;padding:6px 10px}
+    .c-row .c-label{font-size:.78rem}
+    .finder-note,.prod-note{font-size:.95rem;line-height:1.65}
+    .prod-name{font-size:1.06rem}
+    .prod-body{padding:20px}
+    .cat-body{padding:24px 20px 28px}
+
+    /* Bigger form fields, big submit */
+    .field select,.field input{padding:15px;min-height:54px}
+    .field textarea{padding:15px}
+    .field label{font-size:.8rem}
+    .quote-form .btn{min-height:60px;font-size:16px}
+    .finder-panel{padding:24px 18px}
+    .finder-panel .btn{min-height:54px}
+
+    /* Subtle reveal on phones */
+    .reveal{transform:translateY(14px);transition:opacity .5s ease,transform .5s ease}
+  }
+  @media(max-width:480px){
+    .hero{padding-top:100px}
+    .hero h1{font-size:clamp(1.85rem,10vw,2.4rem)}
+    .action-bar a{font-size:14px}
+    .section-head h2{font-size:clamp(1.75rem,8vw,2.2rem)}
+    .dp-panel{padding:34px 20px}
+    .contact-card{padding:26px 18px}
+  }
+  @media(max-width:380px){
+    .hero{padding-top:96px}
+    .brand .bname{font-size:.92rem}
+    .action-bar a{font-size:13px;padding:12px 4px;min-height:54px}
+    .stat .num{font-size:2rem}
+    .hero-ctas .btn{font-size:13px}
+  }
+
   /* ---------- Reduced motion ---------- */
   @media (prefers-reduced-motion: reduce){
     html{scroll-behavior:auto}
@@ -444,15 +522,15 @@
     </div>
     <div class="cat-grid">
       <a class="cat-card" href="#products" data-catlink="clutch-plate">
-        <div class="cat-media"><span class="c-ico">⚙️</span><img src="banner.png" alt="Shahbaz Auto's clutch plate range" style="object-position:left center"></div>
+        <div class="cat-media"><span class="c-ico">⚙️</span><img src="banner.png" alt="Shahbaz Auto's clutch plate range" style="object-position:left center" loading="lazy"></div>
         <div class="cat-body"><h3>Clutch Plate</h3><p>High-grip clutch plates in Special (100% pure) and Normal quality for heavy-duty use.</p><span class="c-link">View Products →</span></div>
       </a>
       <a class="cat-card" href="#products" data-catlink="complete-clutch">
-        <div class="cat-media"><span class="c-ico">🔩</span><img src="banner.png" alt="Shahbaz Auto's complete clutch parts" style="object-position:center center"></div>
+        <div class="cat-media"><span class="c-ico">🔩</span><img src="banner.png" alt="Shahbaz Auto's complete clutch parts" style="object-position:center center" loading="lazy"></div>
         <div class="cat-body"><h3>Complete Clutch Parts</h3><p>Full clutch assemblies and complete part sets — everything your vehicle needs in one order.</p><span class="c-link">View Products →</span></div>
       </a>
       <a class="cat-card" href="#products" data-catlink="all">
-        <div class="cat-media"><span class="c-ico">🚛</span><img src="banner.png" alt="Clutch parts for truck, trailer and bus" style="object-position:right center"></div>
+        <div class="cat-media"><span class="c-ico">🚛</span><img src="banner.png" alt="Clutch parts for truck, trailer and bus" style="object-position:right center" loading="lazy"></div>
         <div class="cat-body"><h3>Truck · Trailer · Bus</h3><p>Clutch parts built for trucks, trailers and buses — tell us your vehicle and we confirm the exact fit.</p><span class="c-link">View Products →</span></div>
       </a>
     </div>
@@ -681,8 +759,8 @@
         <div class="step"><span class="num">4</span><div><h3>Delivery — Pay the Rest</h3><p>Your part reaches you by cargo, road or railway. Pay the remaining 50% only after receiving your goods.</p></div></div>
       </div>
       <div class="order-media">
-        <img src="banner.png" alt="Shahbaz Auto's — order clutch parts on WhatsApp">
-        <span class="om-tag">Order on WhatsApp · 0307-9792091</span>
+        <img src="banner.png" alt="Shahbaz Auto's — order clutch parts on WhatsApp" loading="lazy">
+        <a class="om-tag" href="https://wa.me/923079792091?text=Assalam-o-Alaikum%2C%20mujhe%20clutch%20part%20order%20karna%20hai." target="_blank" rel="noopener">Order on WhatsApp · 0307-9792091</a>
       </div>
     </div>
   </div>
@@ -711,13 +789,13 @@
     <div class="section-head center">
       <span class="eyebrow">Get Your Quote Today</span>
       <h2>Place your <span>order</span></h2>
-      <p>Fill this form — it will open WhatsApp with your order ready to send to <strong>0307-9792091</strong>.</p>
+      <p>Fill this form — it will open WhatsApp with your order ready to send to <strong><a href="tel:+923079792091" style="text-decoration:underline">0307-9792091</a></strong>.</p>
     </div>
     <div class="quote-form">
       <form id="orderForm">
         <div class="form-grid">
-          <div class="field"><label for="oName">Your Name *</label><input id="oName" type="text" placeholder="e.g. Muhammad Ali" required></div>
-          <div class="field"><label for="oPhone">Your Mobile Number *</label><input id="oPhone" type="tel" placeholder="03xx-xxxxxxx" required></div>
+          <div class="field"><label for="oName">Your Name *</label><input id="oName" type="text" autocomplete="name" placeholder="e.g. Muhammad Ali" required></div>
+          <div class="field"><label for="oPhone">Your Mobile Number *</label><input id="oPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="03xx-xxxxxxx" required></div>
           <div class="field"><label for="oVehicle">Vehicle Type *</label>
             <select id="oVehicle" required>
               <option value="">Select vehicle…</option>
@@ -783,7 +861,7 @@
   <div class="wrap">
     <div class="footer-grid">
       <div class="footer-brand">
-        <img src="logo.png" alt="Shahbaz Auto's logo">
+        <img src="logo.png" alt="Shahbaz Auto's logo" loading="lazy">
         <div class="fb-name">SHAHBAZ <span>AUTO'S</span></div>
         <p>Clutch Plate and Complete Clutch Parts for Truck, Trailer and Bus — 100% pure material, trusted since 1996, delivered all over Pakistan.</p>
         <ul style="margin-top:18px">
@@ -820,6 +898,11 @@
     </div>
   </div>
 </footer>
+
+<div class="action-bar" role="navigation" aria-label="Quick actions">
+  <a class="ab-call" href="tel:+923079792091">📞 Call Now</a>
+  <a class="ab-wa" href="https://wa.me/923079792091?text=Assalam-o-Alaikum%2C%20mujhe%20clutch%20part%20order%20karna%20hai." target="_blank" rel="noopener">💬 Order on WhatsApp</a>
+</div>
 
 <a class="float-wa" href="https://wa.me/923079792091?text=Assalam-o-Alaikum%2C%20mujhe%20clutch%20part%20ki%20maloomat%20chahiye." target="_blank" rel="noopener" aria-label="Chat on WhatsApp">💬</a>
 
